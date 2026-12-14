@@ -9,7 +9,7 @@ extends Node
 const SAMPLE_RATE  := 44100
 const BPM          := 148.0
 const BEAT         := 60.0 / BPM   # duração de 1 semínima em segundos
-const VOLUME_SCALE := 0.5          # Redução de 50% no volume geral (música e SFX)
+const VOLUME_SCALE := 0.16         # Atenuação confortável (~ -16 dB) para música e SFX
 const MUTE_DB      := -80.0
 
 # Frequências das notas (Hz)
@@ -148,7 +148,7 @@ func play_sfx_ponto() -> void:
 
 		data[i] = square * env * 0.4
 
-	_play_sfx_from_data(data, _sfx_volume_db + 1.5)
+	_play_sfx_from_data(data, _sfx_volume_db)
 
 
 # ─────────────────────────────────────────────
@@ -188,7 +188,7 @@ func play_sfx_vida_perdida() -> void:
 
 		data[i] = clamp(sample, -1.0, 1.0)
 
-	_play_sfx_from_data(data, _sfx_volume_db + 3.0)
+	_play_sfx_from_data(data, _sfx_volume_db)
 
 
 # ─────────────────────────────────────────────
