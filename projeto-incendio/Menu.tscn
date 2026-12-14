@@ -76,6 +76,15 @@ border_width_bottom = 1
 border_color = Color(0.4, 0.3, 0.2, 1)
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stack_on"]
+bg_color = Color(0.95, 0.68, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.9, 0.5, 1)
+anti_aliasing = false
+
 [node name="Menu" type="Node2D" unique_id=1649718591]
 script = ExtResource("1_5yleq")
 
@@ -258,104 +267,234 @@ horizontal_alignment = 1
 
 [node name="LinhaMusica" type="HBoxContainer" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio" unique_id=7777777771]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 
 [node name="LabelMusica" type="Label" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica" unique_id=7777777772]
+custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 9
 text = "MUSICA"
 vertical_alignment = 1
 
-[node name="BtnMusicaMenos" type="Button" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica" unique_id=7777777773]
-custom_minimum_size = Vector2(30, 30)
+[node name="BtnMusicaMute" type="Button" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica" unique_id=7777777773]
+custom_minimum_size = Vector2(26, 24)
 layout_mode = 2
+tooltip_text = "Silenciar / Restaurar musica"
 theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 9
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
-text = "-"
+text = "0"
+
+[node name="BarraMusica" type="HBoxContainer" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica" unique_id=7777777775]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/separation = 4
+
+[node name="Stack1" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777801]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack2" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777802]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack3" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777803]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack4" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777804]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack5" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777805]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack6" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777806]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack7" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777807]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack8" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777808]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack9" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777809]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack10" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BarraMusica" unique_id=7777777810]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
 
 [node name="LabelVolMusica" type="Label" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica" unique_id=7777777774]
-custom_minimum_size = Vector2(36, 0)
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 9
 text = "10"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
-
-[node name="BtnMusicaMais" type="Button" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica" unique_id=7777777775]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
-text = "+"
 
 [node name="LinhaSFX" type="HBoxContainer" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio" unique_id=8888888881]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 
 [node name="LabelSFX" type="Label" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX" unique_id=8888888882]
+custom_minimum_size = Vector2(72, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 9
 text = "EFEITOS"
 vertical_alignment = 1
 
-[node name="BtnSFXMenos" type="Button" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX" unique_id=8888888883]
-custom_minimum_size = Vector2(30, 30)
+[node name="BtnSFXMute" type="Button" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX" unique_id=8888888883]
+custom_minimum_size = Vector2(26, 24)
 layout_mode = 2
+tooltip_text = "Silenciar / Restaurar efeitos"
 theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 9
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
-text = "-"
+text = "0"
+
+[node name="BarraSFX" type="HBoxContainer" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX" unique_id=8888888885]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/separation = 4
+
+[node name="Stack1" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888901]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack2" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888902]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack3" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888903]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack4" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888904]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack5" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888905]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack6" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888906]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack7" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888907]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack8" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888908]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack9" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888909]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
+
+[node name="Stack10" type="Panel" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BarraSFX" unique_id=8888888910]
+custom_minimum_size = Vector2(14, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stack_on")
 
 [node name="LabelVolSFX" type="Label" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX" unique_id=8888888884]
-custom_minimum_size = Vector2(36, 0)
+custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
 theme_override_fonts/font = ExtResource("3_font")
 theme_override_font_sizes/font_size = 9
 text = "10"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
-
-[node name="BtnSFXMais" type="Button" parent="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX" unique_id=8888888885]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_font")
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_n")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_h")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_p")
-text = "+"
 
 [connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/BtnJogar" to="." method="_on_btn_jogar_pressed"]
 [connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelDificuldade/BtnFacil" to="." method="_on_btn_facil_pressed"]
 [connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelDificuldade/BtnMedio" to="." method="_on_btn_medio_pressed"]
 [connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelDificuldade/BtnDificil" to="." method="_on_btn_dificil_pressed"]
 [connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelDificuldade/BtnInsano" to="." method="_on_btn_insano_pressed"]
-[connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BtnMusicaMenos" to="." method="_on_btn_musica_menos"]
-[connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaMusica/BtnMusicaMais" to="." method="_on_btn_musica_mais"]
-[connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BtnSFXMenos" to="." method="_on_btn_sfx_menos"]
-[connection signal="pressed" from="UI/Center/PainelPrincipal/Margin/VBox/PainelAudio/MarginAudio/VBoxAudio/LinhaSFX/BtnSFXMais" to="." method="_on_btn_sfx_mais"]

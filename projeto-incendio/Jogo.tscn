@@ -517,6 +517,9 @@ tile_set = SubResource("TileSet_swkqp")
 [node name="SpawnTimer" type="Timer" parent="." unique_id=100000006]
 wait_time = 2.5
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=100000008]
+position = Vector2(576, 324)
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=100000007]
 layer = 10
 

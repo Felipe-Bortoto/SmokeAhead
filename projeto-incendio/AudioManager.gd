@@ -6,9 +6,11 @@ extends Node
 # ─────────────────────────────────────────────
 # Constantes de síntese
 # ─────────────────────────────────────────────
-const SAMPLE_RATE := 44100
-const BPM         := 148.0
-const BEAT        := 60.0 / BPM   # duração de 1 semínima em segundos
+const SAMPLE_RATE  := 44100
+const BPM          := 148.0
+const BEAT         := 60.0 / BPM   # duração de 1 semínima em segundos
+const VOLUME_SCALE := 0.5          # Redução de 50% no volume geral (música e SFX)
+const MUTE_DB      := -80.0
 
 # Frequências das notas (Hz)
 const NOTE: Dictionary = {
@@ -67,7 +69,7 @@ func _ready() -> void:
 	_music_player = AudioStreamPlayer.new()
 	_music_player.name = "MusicPlayer"
 	_music_player.bus  = "Master"
-	_music_player.volume_db = -8.0
+	_music_player.volume_db = linear_to_db(VOLUME_SCALE)
 	add_child(_music_player)
 	play_music()
 
@@ -100,14 +102,14 @@ func stop_music() -> void:
 # ─────────────────────────────────────────────
 # Controle de volume (chamado pelo menu)
 # ─────────────────────────────────────────────
-# Volume dos SFX em dB (-80 = mudo, 0 = máximo)
-var _sfx_volume_db: float = 0.0
+# Volume dos SFX em dB (-80 = mudo, linear_to_db(VOLUME_SCALE) = máximo)
+var _sfx_volume_db: float = linear_to_db(VOLUME_SCALE)
 
 func set_music_volume(db: float) -> void:
-	_music_player.volume_db = db
+	_music_player.volume_db = MUTE_DB if db <= MUTE_DB else db + linear_to_db(VOLUME_SCALE)
 
 func set_sfx_volume(db: float) -> void:
-	_sfx_volume_db = db
+	_sfx_volume_db = MUTE_DB if db <= MUTE_DB else db + linear_to_db(VOLUME_SCALE)
 
 
 # ─────────────────────────────────────────────
@@ -193,6 +195,8 @@ func play_sfx_vida_perdida() -> void:
 # Helper: cria e toca WAV a partir de amostras float
 # ─────────────────────────────────────────────
 func _play_sfx_from_data(data: PackedFloat32Array, volume_db: float) -> void:
+	if _sfx_volume_db <= MUTE_DB:
+		return
 	var wav := AudioStreamWAV.new()
 	wav.format    = AudioStreamWAV.FORMAT_16_BITS
 	wav.mix_rate  = SAMPLE_RATE

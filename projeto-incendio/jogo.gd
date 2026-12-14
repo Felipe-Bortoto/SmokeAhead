@@ -5,10 +5,14 @@ const TEX_HEART_FULL = preload("res://HUDAssets/heart_pixel.png")
 const TEX_HEART_EMPTY = preload("res://HUDAssets/heart_empty.png")
 const FONT_PIXEL = preload("res://HUDAssets/PressStart2P-Regular.ttf")
 
-# Margens de segurança para o spawn (pixels desde a borda)
-const SPAWN_MARGIN := 48
+# Dimensões reais do cenário (TileMapLayer Chao: 72x40.5 tiles de 16px)
+const MAP_SIZE := Vector2(1152.0, 648.0)
+# Margens de segurança para o spawn (pixels desde a borda visível)
+const SPAWN_MARGIN := 48.0
+const HUD_TOP_HEIGHT := 76.0
 
 @onready var spawn_timer: Timer = $SpawnTimer
+@onready var camera: Camera2D = $Camera2D
 # Referências à HUD pixel art
 @onready var hud_pontos: Label = $HUD/HUDContainer/Layout/PainelPontos/MarginPontos/LabelPontos
 @onready var hud_coracoes: HBoxContainer = $HUD/HUDContainer/Layout/PainelVidas/MarginVidas/Coracoes
@@ -20,6 +24,9 @@ var _global: Node
 func _ready() -> void:
 	_global = get_node("/root/Global")
 
+	_atualizar_camera()
+	get_viewport().size_changed.connect(_atualizar_camera)
+
 	# Reseta stats para cada partida
 	_global.pontos = 0
 	_global.vidas = 3
@@ -29,6 +36,40 @@ func _ready() -> void:
 	spawn_timer.wait_time = _global.get_spawn_interval()
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	spawn_timer.start()
+
+
+func _atualizar_camera() -> void:
+	var vp_size: Vector2 = get_viewport_rect().size
+	if vp_size.x <= 0.0 or vp_size.y <= 0.0:
+		return
+	var zoom_factor: float = maxf(vp_size.x / MAP_SIZE.x, vp_size.y / MAP_SIZE.y)
+	camera.position = MAP_SIZE * 0.5
+	camera.zoom = Vector2(zoom_factor, zoom_factor)
+
+
+func _get_spawn_rect() -> Rect2:
+	var vp_size: Vector2 = get_viewport_rect().size
+	var zoom_factor: float = maxf(camera.zoom.x, 0.001)
+	var visible_size: Vector2 = vp_size / zoom_factor
+	var visible_rect := Rect2(camera.position - visible_size * 0.5, visible_size)
+	var safe_rect := visible_rect.intersection(Rect2(Vector2.ZERO, MAP_SIZE))
+	if not safe_rect.has_area():
+		safe_rect = Rect2(Vector2.ZERO, MAP_SIZE)
+
+	var top_margin: float = maxf(SPAWN_MARGIN, HUD_TOP_HEIGHT / zoom_factor + 20.0)
+	var min_x: float = safe_rect.position.x + SPAWN_MARGIN
+	var max_x: float = safe_rect.end.x - SPAWN_MARGIN
+	var min_y: float = safe_rect.position.y + top_margin
+	var max_y: float = safe_rect.end.y - SPAWN_MARGIN
+
+	if min_x > max_x:
+		min_x = safe_rect.get_center().x
+		max_x = min_x
+	if min_y > max_y:
+		min_y = safe_rect.get_center().y
+		max_y = min_y
+
+	return Rect2(min_x, min_y, max_x - min_x, max_y - min_y)
 
 
 func _on_spawn_timer_timeout() -> void:
@@ -43,11 +84,11 @@ func _spawnar_fogo() -> void:
 	# Define o tempo de vida ANTES de add_child()
 	fogo.life_time = _global.get_fire_lifetime()
 
-	# Posição aleatória dentro da área visível (usa o tamanho real da viewport)
-	var vp_rect: Rect2 = get_viewport_rect()
+	# Posição aleatória dentro da interseção entre cenário e área visível
+	var spawn_rect: Rect2 = _get_spawn_rect()
 	fogo.position = Vector2(
-		randf_range(vp_rect.position.x + SPAWN_MARGIN, vp_rect.end.x - SPAWN_MARGIN),
-		randf_range(vp_rect.position.y + SPAWN_MARGIN, vp_rect.end.y - SPAWN_MARGIN)
+		randf_range(spawn_rect.position.x, spawn_rect.end.x),
+		randf_range(spawn_rect.position.y, spawn_rect.end.y)
 	)
 
 	# Conecta os sinais
